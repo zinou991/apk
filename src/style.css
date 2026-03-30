@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Theme color variables (centralized) */
+.theme-light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary-500: #2563eb;
+  --primary-600: #1e40af;
+  --card-bg: #ffffff;
+}
+
+.theme-dark {
+  --bg: #0b1220;
+  --surface: #0f1724;
+  --text: #e6eef8;
+  --muted: #9aa7b4;
+  --primary-500: #60a5fa;
+  --primary-600: #3b82f6;
+  --card-bg: #0b1320;
+}
+
+.theme-ocean {
+  --bg: #e6f6fb;
+  --surface: #eaf9fb; /* slightly tinted surface */
+  --text: #063447;
+  --muted: #256d7b;
+  --primary-500: #0891b2;
+  --primary-600: #0369a1;
+  --card-bg: #eaf9fb; /* cards tinted to match surface */
+}
+
+.theme-forest {
+  --bg: #eefdf6;
+  --surface: #f2fbf6; /* light green surface */
+  --text: #052e21;
+  --muted: #256749;
+  --primary-500: #10b981;
+  --primary-600: #059669;
+  --card-bg: #f2fbf6;
+}
+
+.theme-sunset {
+  --bg: #fff7ed;
+  --surface: #fff3e6; /* warm tinted surface */
+  --text: #3b2208;
+  --muted: #7c4a1f;
+  --primary-500: #fb923c;
+  --primary-600: #f97316;
+  --card-bg: #fff3e6;
+}
+
+.theme-purple {
+  --bg: #d5c7f7;
+  --surface: #cabaee; /* soft lavender surface */
+  --text: #23123b;
+  --muted: #6b4fb3;
+  --primary-500: #7c3aed;
+  --primary-600: #6d28d9;
+  --card-bg: #cabaee;
+}
+
+/* Generic helpers that components use */
+.text-primary-500 { color: var(--primary-500) }
+.bg-primary-500 { background-color: var(--primary-500) }
+.bg-primary-50 { background-color: rgba(0,0,0,0.03) }
+
+body { background-color: var(--bg); color: var(--text); }
+.card { background-color: var(--card-bg); }
+
+/* Safe area and bottom-nav spacing to avoid content being hidden or leaving white gaps */
+html, body, #app { height: 100%; }
+.page-surface { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+.bottom-nav-spacer { height: calc(4rem + env(safe-area-inset-bottom)); }
+
+/* Ensure fixed bottom nav respects device safe-area (notches) */
+nav.fixed {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Theme-aware controls */
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.btn-secondary:hover {
+  filter: brightness(0.98);
+}
+
+/* Small helper to ensure text inherits theme color inside cards */
+.card, .card * { color: inherit; }
+
+/* Toggle knob uses theme surface color */
+.toggle-knob { background-color: var(--surface); }
+
+/* Layout surfaces */
+.nav-surface { background-color: var(--surface); }
+.page-surface { background-color: var(--bg); }
+
+/* Ensure nav links contrast */
+.nav-surface a { color: inherit }

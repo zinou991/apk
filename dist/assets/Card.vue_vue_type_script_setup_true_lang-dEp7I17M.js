@@ -1,0 +1,1 @@
+import{d as a,k as t,g as s,A as n,N as r,t as l}from"./index-BxB0fMIU.js";const d={class:"card rounded-lg shadow p-6"},c={key:0,class:"text-lg font-semibold mb-4"},_=a({__name:"Card",props:{title:{}},setup(e){return(o,i)=>(s(),t("div",d,[e.title?(s(),t("h3",c,l(e.title),1)):n("",!0),r(o.$slots,"default")]))}});export{_};
